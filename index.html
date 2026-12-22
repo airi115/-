@@ -1,0 +1,809 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>うさちゃん育成日記 ♡</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: "Arial", sans-serif;
+
+  background: linear-gradient(135deg, #ffe5f0, #e8e0ff, #e0f5ff);
+
+  color: #805c7c;
+
+  text-align: center;
+
+  min-height: 100vh;
+
+}
+
+header {
+
+  padding: 25px 10px 10px;
+
+}
+
+h1 {
+
+  color: #d77eae;
+
+  font-size: 27px;
+
+  margin-bottom: 5px;
+
+}
+
+.subtitle {
+
+  font-size: 13px;
+
+  color: #a786b2;
+
+}
+
+.container {
+
+  max-width: 480px;
+
+  margin: auto;
+
+  padding: 15px;
+
+}
+
+.card {
+
+  background: rgba(255,255,255,0.88);
+
+  border: 2px solid white;
+
+  border-radius: 25px;
+
+  padding: 20px;
+
+  margin-bottom: 15px;
+
+  box-shadow: 0 5px 15px #d9b8dc55;
+
+}
+
+.rabbit {
+
+  font-size: 105px;
+
+  margin: 10px;
+
+  animation: bounce 2s infinite;
+
+}
+
+@keyframes bounce {
+
+  0%, 100% { transform: translateY(0); }
+
+  50% { transform: translateY(-8px); }
+
+}
+
+.speech {
+
+  background: #fff0f7;
+
+  border-radius: 20px;
+
+  padding: 12px;
+
+  margin: 10px 0;
+
+  font-size: 14px;
+
+}
+
+.status {
+
+  text-align: left;
+
+  margin: 15px 0;
+
+}
+
+.status-label {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 14px;
+
+  margin-bottom: 5px;
+
+}
+
+.bar {
+
+  height: 13px;
+
+  background: #f3e5f0;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+}
+
+.fill {
+
+  height: 100%;
+
+  width: 50%;
+
+  border-radius: 20px;
+
+  transition: width .3s;
+
+}
+
+.hunger { background: #ffb76e; }
+
+.happiness { background: #ff91c4; }
+
+.clean { background: #91caff; }
+
+.energy { background: #b69aff; }
+
+button {
+
+  border: none;
+
+  background: linear-gradient(135deg, #ffc3df, #d9c5ff);
+
+  color: #805c91;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  padding: 13px 10px;
+
+  border-radius: 18px;
+
+  margin: 5px;
+
+  width: 43%;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 7px #c7a4cc55;
+
+}
+
+button:active {
+
+  transform: scale(.95);
+
+}
+
+input {
+
+  border: 2px solid #f2c9e2;
+
+  border-radius: 15px;
+
+  padding: 12px;
+
+  width: 65%;
+
+  font-size: 15px;
+
+  outline: none;
+
+}
+
+.small {
+
+  font-size: 12px;
+
+  color: #b18caf;
+
+}
+
+#log {
+
+  text-align: left;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  max-height: 130px;
+
+  overflow-y: auto;
+
+}
+
+footer {
+
+  padding: 15px;
+
+  font-size: 12px;
+
+  color: #ad8bab;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>♡ うさちゃん育成日記 ♡</h1>
+
+  <div class="subtitle">あなたとうさちゃんの、ふわふわな毎日</div>
+
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="small" id="day">DAY 1</div>
+
+    <div class="rabbit" id="rabbit">🐰</div>
+
+    <h2 id="rabbitName">うさちゃん</h2>
+
+    <div class="speech" id="message">
+
+      「こんにちは！仲良くしてね♡」
+
+    </div>
+
+    <div class="small" id="mood">ごきげん ♡</div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ うさちゃんのステータス ♡</h3>
+
+    <div class="status">
+
+      <div class="status-label">
+
+        <span>🥕 おなか</span>
+
+        <span id="hungerText">80</span>
+
+      </div>
+
+      <div class="bar">
+
+        <div class="fill hunger" id="hungerBar"></div>
+
+      </div>
+
+    </div>
+
+    <div class="status">
+
+      <div class="status-label">
+
+        <span>💗 しあわせ</span>
+
+        <span id="happyText">80</span>
+
+      </div>
+
+      <div class="bar">
+
+        <div class="fill happiness" id="happyBar"></div>
+
+      </div>
+
+    </div>
+
+    <div class="status">
+
+      <div class="status-label">
+
+        <span>🛁 きれいさ</span>
+
+        <span id="cleanText">80</span>
+
+      </div>
+
+      <div class="bar">
+
+        <div class="fill clean" id="cleanBar"></div>
+
+      </div>
+
+    </div>
+
+    <div class="status">
+
+      <div class="status-label">
+
+        <span>💤 げんき</span>
+
+        <span id="energyText">80</span>
+
+      </div>
+
+      <div class="bar">
+
+        <div class="fill energy" id="energyBar"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ おせわする ♡</h3>
+
+    <button onclick="feed()">🥕 ごはん</button>
+
+    <button onclick="pet()">💗 なでなで</button>
+
+    <button onclick="play()">🎀 あそぶ</button>
+
+    <button onclick="cleanRoom()">🛁 おそうじ</button>
+
+    <button onclick="sleep()">💤 おやすみ</button>
+
+    <button onclick="nextDay()">🌙 つぎの日へ</button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ 育成日記 ♡</h3>
+
+    <div id="log">
+
+      DAY 1：うさちゃんとの生活が始まった！
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ うさちゃんの名前 ♡</h3>
+
+    <input id="nameInput" placeholder="名前を入力してね">
+
+    <button onclick="changeName()">決定 ♡</button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ おもいで ♡</h3>
+
+    <p id="memory">今日から一緒に暮らすよ！</p>
+
+    <p class="small">ブラウザを閉じてもセーブされるよ。</p>
+
+    <button onclick="resetGame()">最初からやり直す</button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  Made with love ♡ うさちゃん育成日記
+
+</footer>
+
+<script>
+
+let game = {
+
+  name: "うさちゃん",
+
+  day: 1,
+
+  hunger: 80,
+
+  happiness: 80,
+
+  clean: 80,
+
+  energy: 80,
+
+  memories: ["今日から一緒に暮らすよ！"],
+
+  logs: ["DAY 1：うさちゃんとの生活が始まった！"]
+
+};
+
+function save() {
+
+  localStorage.setItem("usachanGame", JSON.stringify(game));
+
+}
+
+function load() {
+
+  const saved = localStorage.getItem("usachanGame");
+
+  if (saved) {
+
+    try {
+
+      const data = JSON.parse(saved);
+
+      if (
+
+        data &&
+
+        typeof data.name === "string" &&
+
+        Number.isFinite(data.day) &&
+
+        ["hunger", "happiness", "clean", "energy"]
+
+          .every(k => Number.isFinite(data[k])) &&
+
+        Array.isArray(data.logs) &&
+
+        Array.isArray(data.memories)
+
+      ) {
+
+        game = {
+
+          ...game,
+
+          ...data,
+
+          logs: data.logs.slice(0, 30),
+
+          memories: data.memories.slice(0, 30)
+
+        };
+
+      }
+
+    } catch (e) {
+
+      console.log("セーブデータを読み込めませんでした");
+
+    }
+
+  }
+
+  update();
+
+}
+
+function limit(value) {
+
+  return Math.max(0, Math.min(100, value));
+
+}
+
+function addLog(text) {
+
+  game.logs.unshift("DAY " + game.day + "：" + text);
+
+  game.logs = game.logs.slice(0, 30);
+
+}
+
+function addMemory(text) {
+
+  game.memories.unshift(text);
+
+  game.memories = game.memories.slice(0, 30);
+
+}
+
+function update() {
+
+  document.getElementById("rabbitName").textContent = game.name;
+
+  document.getElementById("day").textContent = "DAY " + game.day;
+
+  const stats = [
+
+    ["hunger", "hungerBar", "hungerText"],
+
+    ["happiness", "happyBar", "happyText"],
+
+    ["clean", "cleanBar", "cleanText"],
+
+    ["energy", "energyBar", "energyText"]
+
+  ];
+
+  stats.forEach(([key, bar, text]) => {
+
+    document.getElementById(bar).style.width =
+
+      game[key] + "%";
+
+    document.getElementById(text).textContent =
+
+      game[key];
+
+  });
+
+  let mood = "ごきげん ♡";
+
+  let face = "🐰";
+
+  let message = "「今日も一緒にいようね♡」";
+
+  if (game.hunger < 30) {
+
+    mood = "おなかがすいてる";
+
+    message = "「おなかすいたなぁ……🥺」";
+
+  } else if (game.clean < 30) {
+
+    mood = "おへやが気になる";
+
+    message = "「おへやをきれいにしてほしいな♡」";
+
+  } else if (game.energy < 25) {
+
+    mood = "ねむたい";
+
+    message = "「ちょっと眠くなってきたよ……」";
+
+  } else if (game.happiness < 30) {
+
+    mood = "ちょっとさみしい";
+
+    message = "「もっと一緒に遊びたいな！」";
+
+  }
+
+  document.getElementById("mood").textContent = mood;
+
+  document.getElementById("rabbit").textContent = face;
+
+  document.getElementById("message").textContent = message;
+
+  document.getElementById("log").innerHTML =
+
+    game.logs.map(item => {
+
+      const div = document.createElement("div");
+
+      div.textContent = "♡ " + item;
+
+      return div.outerHTML;
+
+    }).join("");
+
+  document.getElementById("memory").textContent =
+
+    game.memories[0] || "まだ思い出はないよ";
+
+  save();
+
+}
+
+function feed() {
+
+  if (game.hunger >= 100) {
+
+    say("「もうおなかいっぱいだよ♡」");
+
+    return;
+
+  }
+
+  game.hunger = limit(game.hunger + 25);
+
+  game.happiness = limit(game.happiness + 5);
+
+  addLog("おいしいごはんを食べた！ 🥕");
+
+  say("「おいしい！ありがとう♡」");
+
+}
+
+function pet() {
+
+  game.happiness = limit(game.happiness + 15);
+
+  addLog("いっぱいなでなでしてもらった！");
+
+  say("「えへへ♡ だいすき！」");
+
+}
+
+function play() {
+
+  if (game.energy < 15) {
+
+    say("「ちょっと休憩したいな……💤」");
+
+    return;
+
+  }
+
+  game.happiness = limit(game.happiness + 20);
+
+  game.energy = limit(game.energy - 15);
+
+  game.hunger = limit(game.hunger - 5);
+
+  addLog("一緒に楽しく遊んだ！ 🎀");
+
+  say("「わーい！もっと遊ぼう！」");
+
+}
+
+function cleanRoom() {
+
+  game.clean = limit(game.clean + 30);
+
+  addLog("おへやをぴかぴかにした！ 🛁");
+
+  say("「わぁ！きれいになったね♡」");
+
+}
+
+function sleep() {
+
+  game.energy = limit(game.energy + 35);
+
+  addLog("ゆっくりお昼寝した！ 💤");
+
+  say("「すやすや……ありがとう♡」");
+
+}
+
+function nextDay() {
+
+  game.day++;
+
+  game.hunger = limit(game.hunger - 15);
+
+  game.happiness = limit(game.happiness - 5);
+
+  game.clean = limit(game.clean - 10);
+
+  game.energy = limit(game.energy - 10);
+
+  const messages = [
+
+    "新しい一日が始まった！",
+
+    "今日も仲良しな一日だった♡",
+
+    "うさちゃんと素敵な思い出ができた！",
+
+    "今日もいっぱいお世話したよ！"
+
+  ];
+
+  const message =
+
+    messages[Math.floor(Math.random() * messages.length)];
+
+  addLog(message);
+
+  addMemory(message);
+
+  say("「おはよう！今日もよろしくね♡」");
+
+}
+
+function changeName() {
+
+  const input = document.getElementById("nameInput");
+
+  const name = input.value.trim();
+
+  if (!name) {
+
+    alert("名前を入力してね！");
+
+    return;
+
+  }
+
+  if (name.length > 12) {
+
+    alert("名前は12文字以内にしてね！");
+
+    return;
+
+  }
+
+  game.name = name;
+
+  input.value = "";
+
+  addLog("名前が「" + name + "」になった！");
+
+  say("「" + name + "って呼んでね♡」");
+
+}
+
+function say(message) {
+
+  document.getElementById("message").textContent = message;
+
+  update();
+
+  document.getElementById("message").textContent = message;
+
+}
+
+function resetGame() {
+
+  if (!confirm("本当に最初からやり直す？")) {
+
+    return;
+
+  }
+
+  localStorage.removeItem("usachanGame");
+
+  game = {
+
+    name: "うさちゃん",
+
+    day: 1,
+
+    hunger: 80,
+
+    happiness: 80,
+
+    clean: 80,
+
+    energy: 80,
+
+    memories: ["今日から一緒に暮らすよ！"],
+
+    logs: ["DAY 1：うさちゃんとの生活が始まった！"]
+
+  };
+
+  update();
+
+  say("「またよろしくね♡」");
+
+}
+
+load();
+
+</script>
+
+</body>
+
+</html>
